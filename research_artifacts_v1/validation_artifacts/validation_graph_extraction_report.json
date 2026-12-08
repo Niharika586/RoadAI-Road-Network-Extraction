@@ -1,0 +1,17 @@
+{
+  "experiment": "validation_graph_extraction_v1",
+  "validation_images": 52,
+  "validation_edges": 5636,
+  "road_probability_threshold": 0.4,
+  "ground_truth_support_tolerance_pixels": 2.5,
+  "edge_correctness_definition": "At least 50% of valid skeleton path pixels lie within 2.5 pixels of a ground-truth road pixel.",
+  "mean_edges_per_image": 108.38461538461539,
+  "total_skeleton_pixels": 219641,
+  "edge_correct_count": 2046,
+  "edge_incorrect_count": 3590,
+  "note": "This is a skeleton-path support proxy, not a complete measure of road-network topological correctness or connectivity.",
+  "outputs": [
+    "validation_graph_edges.csv",
+    "validation_graph_image_summary.csv"
+  ]
+}

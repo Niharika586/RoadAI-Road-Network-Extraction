@@ -1,0 +1,78 @@
+{
+  "experiment": "independent_paris_test_edge_reliability_v1",
+  "validation_training_edges": 5636,
+  "test_images": 49,
+  "test_edges": 1132,
+  "test_correct_edges": 454,
+  "test_incorrect_edges": 678,
+  "features": [
+    "logit_mean_probability",
+    "mean_entropy"
+  ],
+  "classifier": "StandardScaler + LogisticRegression(C=1.0)",
+  "classifier_fit_data": "All validation graph edges only",
+  "test_labels_use": "Evaluation only; not used for fitting or threshold tuning",
+  "brier": 0.2445139180446367,
+  "ece_15": 0.06884198468304986,
+  "auroc": 0.5345210713032631,
+  "auprc": 0.43760890850264494,
+  "review_threshold_results": [
+    {
+      "reliability_threshold": 0.3,
+      "flagged_edges": 441,
+      "flagged_percent": 38.957597173144876,
+      "incorrect_edges_detected": 280,
+      "total_incorrect_edges": 678,
+      "incorrect_edge_recall": 0.41297935103244837,
+      "flag_precision": 0.6349206349206349,
+      "edges_removed": 0
+    },
+    {
+      "reliability_threshold": 0.4,
+      "flagged_edges": 862,
+      "flagged_percent": 76.14840989399293,
+      "incorrect_edges_detected": 531,
+      "total_incorrect_edges": 678,
+      "incorrect_edge_recall": 0.7831858407079646,
+      "flag_precision": 0.6160092807424594,
+      "edges_removed": 0
+    },
+    {
+      "reliability_threshold": 0.5,
+      "flagged_edges": 1085,
+      "flagged_percent": 95.84805653710248,
+      "incorrect_edges_detected": 654,
+      "total_incorrect_edges": 678,
+      "incorrect_edge_recall": 0.9646017699115044,
+      "flag_precision": 0.6027649769585254,
+      "edges_removed": 0
+    },
+    {
+      "reliability_threshold": 0.6,
+      "flagged_edges": 1131,
+      "flagged_percent": 99.91166077738515,
+      "incorrect_edges_detected": 678,
+      "total_incorrect_edges": 678,
+      "incorrect_edge_recall": 1.0,
+      "flag_precision": 0.5994694960212201,
+      "edges_removed": 0
+    },
+    {
+      "reliability_threshold": 0.7,
+      "flagged_edges": 1132,
+      "flagged_percent": 100.0,
+      "incorrect_edges_detected": 678,
+      "total_incorrect_edges": 678,
+      "incorrect_edge_recall": 1.0,
+      "flag_precision": 0.598939929328622,
+      "edges_removed": 0
+    }
+  ],
+  "edge_removal_policy": "No edges removed; review flags only",
+  "edge_correctness_definition": "At least 50% of edge skeleton pixels within 2.5 pixels of ground-truth road mask, and valid fraction at least 50%. This is a spatial support proxy, not full topological correctness.",
+  "outputs": [
+    "test_graph_edge_reliability.csv",
+    "test_edge_review_thresholds.csv",
+    "test_edge_reliability_report.json"
+  ]
+}

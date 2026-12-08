@@ -1,0 +1,268 @@
+{
+  "experiment": "independent_paris_test_evaluation",
+  "test_images": 66,
+  "test_patches": 2376,
+  "valid_pixels": 155663450,
+  "checkpoint_epoch": 2,
+  "checkpoint_run_id": "unet_balanced_run_20261129_01",
+  "calibration_temperature_fitted_on_validation_only": 1.358656342306436,
+  "thresholds": {
+    "raw_threshold_0.4": {
+      "TP": 23251,
+      "FP": 201709,
+      "TN": 155209607,
+      "FN": 228883,
+      "precision": 0.10335615220483642,
+      "recall": 0.09221683707869625,
+      "F1": 0.09746926182261777,
+      "Dice": 0.09746926182261777,
+      "IoU": 0.05123137296377822
+    },
+    "raw_threshold_0.5": {
+      "TP": 21346,
+      "FP": 180815,
+      "TN": 155230501,
+      "FN": 230788,
+      "precision": 0.10558910967001549,
+      "recall": 0.08466133087961164,
+      "F1": 0.09397417977305494,
+      "Dice": 0.09397417977305496,
+      "IoU": 0.049303728614686716
+    }
+  },
+  "raw_probability_quality_sampled": {
+    "sampled_pixels": 2376000,
+    "positive_rate": 0.0016477272727272727,
+    "Brier": 0.0023223364260047674,
+    "NLL": 0.01222345232963562,
+    "ECE15": 0.002109128856130581,
+    "AUROC": 0.8849418071401481,
+    "AUPRC": 0.048924292500401964,
+    "reliability_bins": [
+      {
+        "bin_lower": 0.0,
+        "bin_upper": 0.06666666666666667,
+        "count": 2369701,
+        "mean_probability": 0.000375354167772457,
+        "observed_positive_rate": 0.0014060845650991412
+      },
+      {
+        "bin_lower": 0.06666666666666667,
+        "bin_upper": 0.13333333333333333,
+        "count": 1303,
+        "mean_probability": 0.09380120038986206,
+        "observed_positive_rate": 0.08211818879508825
+      },
+      {
+        "bin_lower": 0.13333333333333333,
+        "bin_upper": 0.2,
+        "count": 602,
+        "mean_probability": 0.16301679611206055,
+        "observed_positive_rate": 0.07641196013289037
+      },
+      {
+        "bin_lower": 0.2,
+        "bin_upper": 0.26666666666666666,
+        "count": 434,
+        "mean_probability": 0.23031124472618103,
+        "observed_positive_rate": 0.08525345622119816
+      },
+      {
+        "bin_lower": 0.26666666666666666,
+        "bin_upper": 0.3333333333333333,
+        "count": 323,
+        "mean_probability": 0.2999807894229889,
+        "observed_positive_rate": 0.08978328173374613
+      },
+      {
+        "bin_lower": 0.3333333333333333,
+        "bin_upper": 0.4,
+        "count": 245,
+        "mean_probability": 0.36526528000831604,
+        "observed_positive_rate": 0.10204081632653061
+      },
+      {
+        "bin_lower": 0.4,
+        "bin_upper": 0.4666666666666667,
+        "count": 244,
+        "mean_probability": 0.4339509606361389,
+        "observed_positive_rate": 0.05737704918032787
+      },
+      {
+        "bin_lower": 0.4666666666666667,
+        "bin_upper": 0.5333333333333333,
+        "count": 220,
+        "mean_probability": 0.499801367521286,
+        "observed_positive_rate": 0.05909090909090909
+      },
+      {
+        "bin_lower": 0.5333333333333333,
+        "bin_upper": 0.6,
+        "count": 217,
+        "mean_probability": 0.565537691116333,
+        "observed_positive_rate": 0.0967741935483871
+      },
+      {
+        "bin_lower": 0.6,
+        "bin_upper": 0.6666666666666666,
+        "count": 210,
+        "mean_probability": 0.6330357193946838,
+        "observed_positive_rate": 0.14285714285714285
+      },
+      {
+        "bin_lower": 0.6666666666666666,
+        "bin_upper": 0.7333333333333333,
+        "count": 250,
+        "mean_probability": 0.7025800943374634,
+        "observed_positive_rate": 0.084
+      },
+      {
+        "bin_lower": 0.7333333333333333,
+        "bin_upper": 0.8,
+        "count": 280,
+        "mean_probability": 0.7674264311790466,
+        "observed_positive_rate": 0.09285714285714286
+      },
+      {
+        "bin_lower": 0.8,
+        "bin_upper": 0.8666666666666667,
+        "count": 473,
+        "mean_probability": 0.8355173468589783,
+        "observed_positive_rate": 0.09513742071881606
+      },
+      {
+        "bin_lower": 0.8666666666666667,
+        "bin_upper": 0.9333333333333333,
+        "count": 851,
+        "mean_probability": 0.9026891589164734,
+        "observed_positive_rate": 0.099882491186839
+      },
+      {
+        "bin_lower": 0.9333333333333333,
+        "bin_upper": 1.0,
+        "count": 647,
+        "mean_probability": 0.9577391743659973,
+        "observed_positive_rate": 0.12982998454404945
+      }
+    ]
+  },
+  "validation_temperature_calibrated_probability_quality_sampled": {
+    "sampled_pixels": 2376000,
+    "positive_rate": 0.0016477272727272727,
+    "Brier": 0.0022341085132211447,
+    "NLL": 0.011175014078617096,
+    "ECE15": 0.0017878434967655516,
+    "AUROC": 0.8849418071401481,
+    "AUPRC": 0.048924292500401964,
+    "reliability_bins": [
+      {
+        "bin_lower": 0.0,
+        "bin_upper": 0.06666666666666667,
+        "count": 2366097,
+        "mean_probability": 0.001975281862542033,
+        "observed_positive_rate": 0.0013046802392294146
+      },
+      {
+        "bin_lower": 0.06666666666666667,
+        "bin_upper": 0.13333333333333333,
+        "count": 3820,
+        "mean_probability": 0.09013096988201141,
+        "observed_positive_rate": 0.06753926701570681
+      },
+      {
+        "bin_lower": 0.13333333333333333,
+        "bin_upper": 0.2,
+        "count": 1073,
+        "mean_probability": 0.16291935741901398,
+        "observed_positive_rate": 0.08667287977632805
+      },
+      {
+        "bin_lower": 0.2,
+        "bin_upper": 0.26666666666666666,
+        "count": 630,
+        "mean_probability": 0.23052367568016052,
+        "observed_positive_rate": 0.0761904761904762
+      },
+      {
+        "bin_lower": 0.26666666666666666,
+        "bin_upper": 0.3333333333333333,
+        "count": 482,
+        "mean_probability": 0.2967890202999115,
+        "observed_positive_rate": 0.08713692946058091
+      },
+      {
+        "bin_lower": 0.3333333333333333,
+        "bin_upper": 0.4,
+        "count": 387,
+        "mean_probability": 0.36473506689071655,
+        "observed_positive_rate": 0.08785529715762273
+      },
+      {
+        "bin_lower": 0.4,
+        "bin_upper": 0.4666666666666667,
+        "count": 312,
+        "mean_probability": 0.4332370162010193,
+        "observed_positive_rate": 0.07692307692307693
+      },
+      {
+        "bin_lower": 0.4666666666666667,
+        "bin_upper": 0.5333333333333333,
+        "count": 308,
+        "mean_probability": 0.49850255250930786,
+        "observed_positive_rate": 0.06818181818181818
+      },
+      {
+        "bin_lower": 0.5333333333333333,
+        "bin_upper": 0.6,
+        "count": 294,
+        "mean_probability": 0.5658214092254639,
+        "observed_positive_rate": 0.1054421768707483
+      },
+      {
+        "bin_lower": 0.6,
+        "bin_upper": 0.6666666666666666,
+        "count": 285,
+        "mean_probability": 0.6356369256973267,
+        "observed_positive_rate": 0.11228070175438597
+      },
+      {
+        "bin_lower": 0.6666666666666666,
+        "bin_upper": 0.7333333333333333,
+        "count": 335,
+        "mean_probability": 0.7001067399978638,
+        "observed_positive_rate": 0.09253731343283582
+      },
+      {
+        "bin_lower": 0.7333333333333333,
+        "bin_upper": 0.8,
+        "count": 493,
+        "mean_probability": 0.7686843276023865,
+        "observed_positive_rate": 0.0973630831643002
+      },
+      {
+        "bin_lower": 0.8,
+        "bin_upper": 0.8666666666666667,
+        "count": 747,
+        "mean_probability": 0.8349880576133728,
+        "observed_positive_rate": 0.09504685408299866
+      },
+      {
+        "bin_lower": 0.8666666666666667,
+        "bin_upper": 0.9333333333333333,
+        "count": 615,
+        "mean_probability": 0.897014856338501,
+        "observed_positive_rate": 0.11707317073170732
+      },
+      {
+        "bin_lower": 0.9333333333333333,
+        "bin_upper": 1.0,
+        "count": 122,
+        "mean_probability": 0.9470990896224976,
+        "observed_positive_rate": 0.1885245901639344
+      }
+    ]
+  },
+  "test_labels_used_for_calibration_or_threshold_tuning": false,
+  "training_performed": false,
+  "timestamp": "2026-12-06T08:45:27.664278"
+}

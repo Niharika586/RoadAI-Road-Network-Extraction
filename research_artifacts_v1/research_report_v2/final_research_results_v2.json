@@ -1,0 +1,179 @@
+{
+  "report_version": "v2",
+  "generated_at_local": "2026-12-06T09:39:25.192240+00:00",
+  "project_title": "Uncertainty-Aware and Connectivity-Preserving AI-Based Road Network Extraction from Satellite Imagery under Geographical Domain Shift",
+  "overall_status": "Implementation and experiments consolidated; research limitations remain and website work is not included.",
+  "training": {
+    "checkpoint_epoch": 2,
+    "planned_epochs": 10,
+    "run_id": "unet_balanced_run_20261129_01",
+    "validation_loss": 0.9257429107,
+    "validation_dice": 0.1631142657,
+    "validation_iou": 0.0887993535,
+    "training_completion_status": "unverified",
+    "reason": "Best checkpoint is epoch 2. Training history and final epoch-10 checkpoint were not found, so completion cannot be established.",
+    "retraining_performed": false
+  },
+  "dataset_and_protocol": {
+    "paris_valid_image_mask_pairs": 198,
+    "paris_split_images": {
+      "train": 70,
+      "validation": 52,
+      "test": 66
+    },
+    "patch_size": 256,
+    "patch_inventory_total": 6768,
+    "normalization": "Training-only per-band 1st/99th percentile normalization",
+    "geographic_test_protocol": "Paris held-out test split; Vegas is a separate zero-shot domain-shift pilot."
+  },
+  "validation_pixel_calibration": {
+    "temperature": 1.358656342306436,
+    "sampled_pixels": 1916928,
+    "brier_before": 0.0113257351,
+    "brier_after": 0.0106760437,
+    "nll_before": 0.0456069665,
+    "nll_after": 0.0408682026,
+    "ece_before": 0.0108421167,
+    "ece_after": 0.0109681053,
+    "caveat": "Temperature fitting and reported before/after metrics used the same sampled validation pixels; exploratory, not an independent calibration evaluation."
+  },
+  "segmentation": {
+    "validation_best_threshold_by_f1": 0.3,
+    "paris_test_threshold_030": {
+      "precision": 0.101281,
+      "recall": 0.101426,
+      "f1_dice": 0.101353,
+      "iou": 0.053382,
+      "tp": 25573,
+      "fp": 226923,
+      "fn": 226561
+    },
+    "paris_test_threshold_040": {
+      "precision": 0.10336,
+      "recall": 0.09222,
+      "f1_dice": 0.09747,
+      "iou": 0.05123
+    },
+    "interpretation": "The validation-selected threshold gives a modest test improvement over threshold 0.40. Overall road segmentation quality remains weak."
+  },
+  "validation_edge_reliability": {
+    "edges": 5636,
+    "correct_support_proxy": 2046,
+    "incorrect_support_proxy": 3590,
+    "oof_brier": 0.2243957464,
+    "oof_ece15": 0.0323338216,
+    "oof_auroc": 0.5946146023,
+    "oof_auprc": 0.4657532139,
+    "threshold_050_flagged_edges": 5123,
+    "threshold_050_flagged_fraction": 0.909,
+    "threshold_050_incorrect_edge_recall": 0.9396,
+    "threshold_050_precision": 0.6584,
+    "interpretation": "A high fraction of edges is flagged. Discrimination is weak; this is not an efficient selective-filtering result.",
+    "edge_correctness_caveat": "Correctness is a spatial ground-truth-support proxy, not a complete road-network topology metric."
+  },
+  "edge_feature_comparison": {
+    "validation_grouped_oof": {
+      "baseline_2_feature_auroc": 0.5992,
+      "expanded_5_feature_auroc": 0.598911,
+      "baseline_2_feature_auprc": 0.462117,
+      "expanded_5_feature_auprc": 0.468746,
+      "baseline_2_feature_brier": 0.224232,
+      "expanded_5_feature_brier": 0.223662
+    },
+    "frozen_test_evaluation": {
+      "baseline_2_feature_auroc": 0.532445,
+      "expanded_5_feature_auroc": 0.532695,
+      "baseline_2_feature_auprc": 0.438791,
+      "expanded_5_feature_auprc": 0.439749
+    },
+    "interpretation": "Adding three edge features did not materially improve discrimination; test AUROC remains close to random."
+  },
+  "independent_paris_test": {
+    "patches": 2376,
+    "held_out_images": 66,
+    "checkpoint_epoch": 2,
+    "threshold_040_dice": 0.09747,
+    "threshold_040_iou": 0.05123,
+    "raw_sampled_brier": 0.002322,
+    "raw_sampled_nll": 0.012223,
+    "raw_sampled_ece15": 0.002109,
+    "raw_sampled_auroc": 0.884942,
+    "raw_sampled_auprc": 0.048924,
+    "validation_temperature": 1.358656342306436,
+    "calibrated_sampled_brier": 0.002234,
+    "calibrated_sampled_nll": 0.011175,
+    "calibrated_sampled_ece15": 0.001788,
+    "calibrated_sampled_auroc": 0.884942,
+    "calibrated_sampled_auprc": 0.048924,
+    "protocol": "Independent held-out Paris test evaluation. Temperature was fitted on validation, not test."
+  },
+  "test_edge_reliability": {
+    "test_edges": 1132,
+    "images_with_edges": 49,
+    "images_without_edges": 17,
+    "correct_support_proxy": 454,
+    "incorrect_support_proxy": 678,
+    "brier": 0.244514,
+    "ece15": 0.068842,
+    "auroc": 0.5345210713,
+    "auprc": 0.4376089085,
+    "threshold_050_flagged_fraction": 0.9585,
+    "threshold_050_incorrect_edge_recall": 0.9646,
+    "threshold_050_precision": 0.6028,
+    "edges_removed": 0
+  },
+  "connectivity": {
+    "validation_images": 52,
+    "action_edge_records": 5636,
+    "unique_graph_edges": 5636,
+    "bridge_count": 4831,
+    "uncertain_edges_flagged": 5123,
+    "uncertain_bridges_priority_flagged": 4406,
+    "edges_removed": 0,
+    "components_before_total": 4438,
+    "components_after_total": 4438,
+    "count_reconciliation": {
+      "images_checked": 52,
+      "unique_endpoint_pairs_vs_summary_edge_mismatches": 0,
+      "node_count_mismatches": 0,
+      "component_count_mismatches": 0,
+      "bridge_count_mismatches": 0,
+      "duplicate_action_endpoint_records": 21,
+      "explanation": "Action records include 21 duplicate endpoint pairs. Unique endpoint-pair counts match the graph summary for all 52 images."
+    },
+    "policy": "Retain all extracted edges and flag uncertain edges, prioritizing uncertain bridges for manual review.",
+    "interpretation": "No additional connectivity loss is introduced by this review-only policy because no edges are deleted.",
+    "topology_caveat": "This does not demonstrate agreement with true road-network topology. The extracted graph and bridge counts are representation-dependent."
+  },
+  "vegas_zero_shot_pilot": {
+    "images": 10,
+    "model": "Frozen Paris checkpoint",
+    "normalization": "Frozen Paris training-only normalization",
+    "threshold": 0.5,
+    "true_positive_pixels": 0,
+    "false_positive_pixels": 0,
+    "false_negative_pixels": 92294,
+    "dice_all_images": 0,
+    "iou_all_images": 0,
+    "maximum_predicted_probability": 0.09013,
+    "mean_predicted_probability": 0.00012994,
+    "p99_predicted_probability": 0.001244,
+    "protocol": "Vegas labels were not used for training, fine-tuning, normalization adaptation, calibration, or threshold tuning.",
+    "limitation": "Only a 10-image pilot. Vegas dataset is not attached to the current Kaggle notebook, so no expanded evaluation was run.",
+    "interpretation": "The pilot indicates severe cross-region/product-domain failure under the frozen Paris model and normalization."
+  },
+  "preservation": {
+    "no_retraining": true,
+    "no_original_dataset_modified": true,
+    "no_existing_checkpoint_modified": true,
+    "no_existing_report_overwritten": true,
+    "source_backup_sha256": "37ebec6b8613a17d37876c8099b3278adb00ca8accd16b9777133a3e5adf99e0"
+  },
+  "remaining_work": [
+    "Training completion remains unverified; do not report 10 epochs as completed.",
+    "Vegas zero-shot evaluation remains a 10-image pilot.",
+    "Segmentation and edge reliability performance remain weak.",
+    "Connectivity preservation is review-only and is not proof of ground-truth topology.",
+    "Website implementation is intentionally deferred until research work is finalized."
+  ]
+}

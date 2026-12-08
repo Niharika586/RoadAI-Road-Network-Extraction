@@ -1,0 +1,14 @@
+{
+  "experiment": "connectivity_preserving_review_policy_v1",
+  "images": 52,
+  "edges": 5636,
+  "bridges": 4831,
+  "uncertain_edges_flagged": 5123,
+  "uncertain_bridges_priority_flagged": 4406,
+  "edges_removed": 0,
+  "components_before_total": 4438,
+  "components_after_total": 4438,
+  "connectivity_preserved_by_policy": true,
+  "policy": "Retain all edges; flag low-reliability edges; prioritize uncertain bridges for manual review.",
+  "limitation": "Connectivity preservation is guaranteed by the review-only policy because no edges are removed. It is not evidence that the extracted graph matches true road-network topology."
+}

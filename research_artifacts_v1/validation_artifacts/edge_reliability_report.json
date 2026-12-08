@@ -1,0 +1,89 @@
+{
+  "experiment": "image_grouped_two_fold_edge_reliability_calibration",
+  "validation_images": 52,
+  "validation_edges": 5636,
+  "edge_correct_count": 2046,
+  "edge_incorrect_count": 3590,
+  "features": [
+    "logit_mean_probability",
+    "mean_entropy"
+  ],
+  "method": "StandardScaler plus logistic regression",
+  "evaluation": "Two-fold out-of-fold predictions grouped by image ID",
+  "folds": [
+    {
+      "fold": "A_to_B",
+      "training_images": 2746,
+      "evaluation_images": 2890,
+      "training_edges": 2746,
+      "evaluation_edges": 2890
+    },
+    {
+      "fold": "B_to_A",
+      "training_images": 2890,
+      "evaluation_images": 2746,
+      "training_edges": 2890,
+      "evaluation_edges": 2746
+    }
+  ],
+  "out_of_fold_metrics": {
+    "brier": 0.22439574639822513,
+    "ece_15_bins": 0.03233382155891731,
+    "auroc": 0.5946146023084652,
+    "auprc": 0.4657532139871704
+  },
+  "review_policy": "Flag edges below reliability threshold for human review; retain all edges and delete none.",
+  "threshold_results": [
+    {
+      "reliability_threshold": 0.3,
+      "flagged_edges": 1742,
+      "review_fraction": 0.3090844570617459,
+      "incorrect_edges_flagged": 1217,
+      "unreliable_edge_recall": 0.3389972144846797,
+      "review_precision": 0.698622273249139,
+      "edges_retained": 5636,
+      "edges_deleted": 0
+    },
+    {
+      "reliability_threshold": 0.4,
+      "flagged_edges": 3860,
+      "review_fraction": 0.6848828956706884,
+      "incorrect_edges_flagged": 2645,
+      "unreliable_edge_recall": 0.7367688022284122,
+      "review_precision": 0.6852331606217616,
+      "edges_retained": 5636,
+      "edges_deleted": 0
+    },
+    {
+      "reliability_threshold": 0.5,
+      "flagged_edges": 5123,
+      "review_fraction": 0.9089779985805536,
+      "incorrect_edges_flagged": 3373,
+      "unreliable_edge_recall": 0.9395543175487465,
+      "review_precision": 0.6584032793285185,
+      "edges_retained": 5636,
+      "edges_deleted": 0
+    },
+    {
+      "reliability_threshold": 0.6,
+      "flagged_edges": 5572,
+      "review_fraction": 0.9886444286728177,
+      "incorrect_edges_flagged": 3565,
+      "unreliable_edge_recall": 0.9930362116991643,
+      "review_precision": 0.6398061737257718,
+      "edges_retained": 5636,
+      "edges_deleted": 0
+    },
+    {
+      "reliability_threshold": 0.7,
+      "flagged_edges": 5631,
+      "review_fraction": 0.9991128459900639,
+      "incorrect_edges_flagged": 3589,
+      "unreliable_edge_recall": 0.9997214484679666,
+      "review_precision": 0.6373645888829693,
+      "edges_retained": 5636,
+      "edges_deleted": 0
+    }
+  ],
+  "important_limitation": "Edge correctness is defined by ground-truth spatial support within 2.5 pixels. It does not establish full topological correctness. These are internal Paris validation results, not geographic domain-shift results."
+}

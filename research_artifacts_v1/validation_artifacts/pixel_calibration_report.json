@@ -1,0 +1,23 @@
+{
+  "experiment": "pixel_temperature_calibration_v1",
+  "temperature": 1.358656342306436,
+  "sampled_validation_pixels": 1916928,
+  "validation_patches": 1872,
+  "calibration_method": "Scalar temperature scaling",
+  "sampling": "Up to 1024 valid pixels per validation patch, seed 42",
+  "before_calibration": {
+    "brier": 0.011325735092729812,
+    "nll": 0.045606966548007166,
+    "ece": 0.010842116660351949
+  },
+  "after_calibration": {
+    "brier": 0.010676043713532478,
+    "nll": 0.040868202598635585,
+    "ece": 0.010968105334229521
+  },
+  "evaluation_note": "Exploratory validation calibration: temperature fitting and reported calibration metrics use the same sampled validation pixels. These are not independent test-set calibration metrics.",
+  "outputs": [
+    "validation_calibrated_predictions.npy",
+    "validation_pixel_entropy.npy"
+  ]
+}
