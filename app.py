@@ -438,6 +438,15 @@ def create_live_edge_dataframe(graph_results):
     return dataframe[columns].copy()
 
 
+def remember_uploaded_image():
+    """Keep the uploaded image outside the page-specific widget state."""
+    selected_file = st.session_state.get("roadai_image_upload_widget")
+
+    if selected_file is not None:
+        st.session_state["roadai_persistent_image_bytes"] = selected_file.getvalue()
+        st.session_state["roadai_persistent_image_name"] = selected_file.name
+
+
 # ============================================================
 # SIDEBAR
 # ============================================================
@@ -627,13 +636,30 @@ elif page == "Image Demo":
 
     uploaded_file = st.file_uploader(
         "Upload satellite image",
-        type=["tif", "tiff", "png", "jpg", "jpeg"]
+        type=["tif", "tiff", "png", "jpg", "jpeg"],
+        key="roadai_image_upload_widget",
+        on_change=remember_uploaded_image
     )
 
+    # Streamlit clears page-specific widget state when the user navigates
+    # away. Keep a separate session-state copy so the image is restored
+    # when the user returns to Image Demo.
     if uploaded_file is not None:
-
         file_bytes = uploaded_file.getvalue()
         file_name = uploaded_file.name.lower()
+        st.session_state["roadai_persistent_image_bytes"] = file_bytes
+        st.session_state["roadai_persistent_image_name"] = uploaded_file.name
+    else:
+        file_bytes = st.session_state.get("roadai_persistent_image_bytes")
+        saved_name = st.session_state.get("roadai_persistent_image_name")
+        file_name = saved_name.lower() if saved_name else ""
+
+    if file_bytes is not None:
+        if uploaded_file is None:
+            st.info(
+                f"Previously uploaded image restored: "
+                f"{st.session_state.get('roadai_persistent_image_name', 'satellite image')}"
+            )
 
         preview = None
         metadata = {}
